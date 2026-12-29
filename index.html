@@ -63,7 +63,6 @@
       border-radius: 999px;
     }
 
-    /* الخلفية الشبكية الراقية */
     .cyber-bg-grid {
       background-image:
         radial-gradient(circle at 15% 18%, rgba(110, 29, 50, 0.32) 0%, transparent 45%),
@@ -74,7 +73,6 @@
       background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
     }
 
-    /* البطاقات الزجاجية */
     .glass-panel {
       background: linear-gradient(145deg, rgba(40, 17, 26, 0.84), rgba(23, 10, 15, 0.92));
       backdrop-filter: blur(18px);
@@ -92,7 +90,6 @@
       box-shadow: 0 22px 50px rgba(110, 29, 50, 0.32), 0 0 24px rgba(232, 194, 143, 0.15);
     }
 
-    /* تدرجات النصوص */
     .text-gold-gradient {
       background: linear-gradient(135deg, #F5DCE3 0%, #E8C28F 45%, #FFF4DF 72%, #B8874D 100%);
       -webkit-background-clip: text;
@@ -104,7 +101,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* حركات البصمة والحلقات */
     @keyframes scanLine {
       0%, 100% { transform: translateY(-88px); opacity: 0.35; }
       50% { transform: translateY(88px); opacity: 1; }
@@ -135,7 +131,6 @@
     }
     .animate-float { animation: floatSlow 5s ease-in-out infinite; }
 
-    /* الأزرار الفاخرة */
     .btn-luxury {
       position: relative;
       overflow: hidden;
@@ -162,7 +157,6 @@
       box-shadow: 0 14px 36px rgba(232, 194, 143, 0.28);
     }
 
-    /* الشريط المتحرك */
     @keyframes marqueeSlide {
       0% { transform: translateX(0); }
       100% { transform: translateX(50%); }
@@ -174,7 +168,6 @@
     }
     .marquee-track:hover { animation-play-state: paused; }
 
-    /* أسطوانة الفينيل */
     @keyframes vinylRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .vinyl-disc {
       animation: vinylRotate 7.5s linear infinite;
@@ -188,7 +181,6 @@
     }
     .tonearm.is-playing { transform: rotate(2deg); }
 
-    /* موجات الصوت المصغرة */
     @keyframes eqBounce {
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
@@ -200,7 +192,6 @@
     }
     .is-eq-active .eq-bar { animation-play-state: running; }
 
-    /* صندوق الهدية */
     .gift-lid {
       transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
       transform-origin: bottom center;
@@ -221,7 +212,6 @@
       pointer-events: auto;
     }
 
-    /* المظروف والرسالة */
     .envelope-flap {
       transform-origin: top center;
       transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
@@ -240,7 +230,6 @@
       transform: translateY(0);
     }
 
-    /* إطار الشهادة */
     .cert-frame {
       background:
         radial-gradient(circle at top right, rgba(232, 194, 143, 0.16), transparent 35%),
@@ -250,7 +239,6 @@
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65), inset 0 0 0 6px rgba(23, 10, 15, 0.9), inset 0 0 0 7px rgba(232, 194, 143, 0.3);
     }
 
-    /* ظهور الأقسام */
     .reveal-section {
       opacity: 0;
       transform: translateY(24px);
@@ -265,24 +253,17 @@
 <body class="cyber-bg-grid selection:bg-champagne selection:text-midnight">
 
   <!-- ملف الصوت المحلي في نفس المجلد -->
-  <audio id="songAudio" preload="auto" loop crossorigin="anonymous">
-    <source src="https://raw.githubusercontent.com/maryafhad-art/Fatimah-gift/refs/heads/main/song.mp3" type="audio/mpeg" />
-    <source src="https://maryafhad-art.github.io/Fatimah-gift/song.mp3" type="audio/mpeg" />
-  </audio>
+  <audio id="songAudio" src="song.mp3" preload="metadata" loop playsinline></audio>
 
-  <!-- جزيئات ذهبية وفيروزية عائمة -->
   <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0" aria-hidden="true"></canvas>
 
-  <!-- إشعار منبثق -->
   <div id="toastNotification" role="status" aria-live="polite"
        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-full glass-panel border border-champagne/60 text-softpink text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5">
     <span class="w-2 h-2 rounded-full bg-champagne animate-ping"></span>
     <span id="toastMessage">تم النسخ بنجاح</span>
   </div>
 
-  <!-- =========================================================
-       1. بوابة البصمة الرقمية الترحيبية
-  ========================================================== -->
+  <!-- 1. بوابة البصمة الرقمية الترحيبية -->
   <section id="openingGate" aria-label="بوابة التميّز الرقمية"
            class="fixed inset-0 z-50 flex flex-col items-center justify-center px-4 py-8 bg-midnight/95 backdrop-blur-xl transition-all duration-1000">
     <div id="hexStreams" aria-hidden="true"
@@ -293,7 +274,6 @@
       <span class="tracking-wide text-champagne">التحقق من هوية: مهندسة الأمن السيبراني فاطمة | دفعة ٢٠٢٧</span>
     </div>
 
-    <!-- ماسح البصمة التفاعلي -->
     <div id="scannerContainer" class="relative z-10 flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72 my-2">
       <svg class="absolute inset-0 w-full h-full ring-spin-cw" viewBox="0 0 260 260" aria-hidden="true">
         <circle cx="130" cy="130" r="122" fill="none" stroke="rgba(232,194,143,0.28)" stroke-width="1" stroke-dasharray="12 8 3 8" />
@@ -351,12 +331,8 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       هيكل الصفحة الرئيسية (مرتّب بتسلسل احترافي)
-  ========================================================== -->
+  <!-- الصفحة الرئيسية -->
   <div id="mainApp" class="relative z-10 hidden opacity-0 transition-opacity duration-1000">
-
-    <!-- الشريط العلوي -->
     <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0 border-b border-champagne/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
         <a href="#home" class="flex items-center gap-3 group focus:outline-none">
@@ -379,7 +355,6 @@
         </nav>
 
         <div class="flex items-center gap-2">
-          <!-- زر تحكم سريع بالصوت في الشريط العلوي -->
           <button id="miniAudioToggleBtn" type="button" title="تشغيل أو إيقاف أغنية التخرج"
                   class="px-3 py-2 rounded-xl border border-lavender/35 bg-midnightLight/80 hover:bg-royal/40 text-lavender text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all cursor-pointer">
             <span id="miniEqBars" class="inline-flex items-end gap-0.5 h-3.5">
@@ -387,7 +362,7 @@
               <span class="eq-bar w-0.5 h-2.5 bg-lavender rounded-full" style="animation-delay: 0.2s;"></span>
               <span class="eq-bar w-0.5 h-3.5 bg-champagne rounded-full" style="animation-delay: 0.4s;"></span>
             </span>
-            <span id="miniAudioText" class="hidden sm:inline">أغنية التخرج</span>
+            <span id="miniAudioText" class="hidden sm:inline">تشغيل اللحن</span>
           </button>
 
           <button id="headerSparkleBtn" type="button" title="إطلاق شرارات الاحتفال"
@@ -418,17 +393,10 @@
     </header>
 
     <main class="space-y-8 sm:space-y-12">
-      <!-- =========================================================
-           القسم 1: الواجهة الافتتاحية (Hero Section)
-      ========================================================== -->
+      <!-- القسم 1: الواجهة الافتتاحية -->
       <section id="home" class="relative pt-8 pb-6 sm:pt-14 sm:pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div class="max-w-6xl mx-auto">
           <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden border border-champagne/35">
-            <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-champagne/60 rounded-tr-lg pointer-events-none"></div>
-            <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-champagne/60 rounded-tl-lg pointer-events-none"></div>
-            <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-champagne/60 rounded-br-lg pointer-events-none"></div>
-            <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-champagne/60 rounded-bl-lg pointer-events-none"></div>
-
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div class="lg:col-span-7 text-center lg:text-right space-y-5">
                 <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-royal/40 border border-champagne/40 text-xs sm:text-sm text-champagne">
@@ -450,7 +418,6 @@
                   رحلة شغفٍ وإتقان تُتوَّج اليوم بتخرّجكِ يا أحلى مهندسة أمن سيبراني فاطمة؛ خطوة واثقة نحو مستقبلٍ رقمي تصنعينه بعلمكِ وبصمتكِ الفريدة.
                 </p>
 
-                <!-- شريط التوثيق والأزرار -->
                 <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                   <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-midnight/85 border border-lavender/30">
                     <code dir="ltr" class="font-mono text-xs sm:text-sm text-champagne font-semibold">F4T1M4-2027-PRIDE-CYBER</code>
@@ -472,11 +439,9 @@
                 </div>
               </div>
 
-              <!-- درع التخرج والأمن السيبراني -->
               <div class="lg:col-span-5 flex justify-center">
                 <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center animate-float">
                   <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-royal/50 via-lavender/20 to-champagne/30 blur-2xl"></div>
-
                   <svg class="w-full h-full relative z-10 drop-shadow-[0_12px_30px_rgba(232,194,143,0.25)]" viewBox="0 0 320 320" role="img" aria-label="شعار التخرج والأمن السيبراني">
                     <defs>
                       <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -494,44 +459,19 @@
                         <stop offset="100%" stop-color="#46101E" />
                       </linearGradient>
                     </defs>
-
                     <circle cx="160" cy="165" r="136" fill="none" stroke="rgba(232,194,143,0.25)" stroke-width="1" stroke-dasharray="6 6" />
-                    <circle cx="160" cy="165" r="122" fill="none" stroke="rgba(201,122,141,0.35)" stroke-width="1.5" />
-
                     <path d="M160 56 L248 92 V164 C248 222 210 264 160 284 C110 264 72 222 72 164 V92 Z"
                           fill="url(#shieldGrad)" stroke="url(#goldStroke)" stroke-width="3" />
-                    <path d="M160 70 L236 101 V163 C236 213 203 250 160 268 C117 250 84 213 84 163 V101 Z"
-                          fill="none" stroke="rgba(232,194,143,0.35)" stroke-width="1" stroke-dasharray="4 4" />
-
-                    <g stroke="rgba(201,122,141,0.45)" stroke-width="1.5" fill="none">
-                      <path d="M115 155 H138 L146 165 H174 L182 155 H205" />
-                      <path d="M125 190 H148 L154 182 H166 L172 190 H195" />
-                      <circle cx="115" cy="155" r="3" fill="#E8C28F" />
-                      <circle cx="205" cy="155" r="3" fill="#E8C28F" />
-                      <circle cx="125" cy="190" r="3" fill="#C97A8D" />
-                      <circle cx="195" cy="190" r="3" fill="#C97A8D" />
-                    </g>
-
-                    <rect x="142" y="168" width="36" height="28" rx="6" fill="rgba(232,194,143,0.18)" stroke="#E8C28F" stroke-width="2" />
-                    <path d="M150 168 V159 A10 10 0 0 1 170 159 V168" fill="none" stroke="#E8C28F" stroke-width="2.2" />
-                    <circle cx="160" cy="180" r="3" fill="#E8C28F" />
-                    <path d="M160 183 V189" stroke="#E8C28F" stroke-width="2" stroke-linecap="round" />
-
                     <g transform="translate(0, -14)">
                       <path d="M118 112 V130 C118 140 202 140 202 130 V112" fill="url(#capGrad)" stroke="#E8C28F" stroke-width="2" />
                       <polygon points="160,72 232,102 160,130 88,102" fill="url(#capGrad)" stroke="#E8C28F" stroke-width="2.5" stroke-linejoin="round" />
-                      <path d="M160 102 L212 118 V146" fill="none" stroke="#E8C28F" stroke-width="2.5" stroke-linecap="round" />
-                      <circle cx="160" cy="102" r="4" fill="#E8C28F" />
-                      <path d="M208 146 H216 L218 160 H206 Z" fill="#E8C28F" />
                     </g>
-
                     <text x="160" y="232" text-anchor="middle" fill="#E8C28F" font-family="Cinzel, serif" font-weight="700" font-size="16" letter-spacing="3">2027</text>
                   </svg>
                 </div>
               </div>
             </div>
 
-            <!-- شريط عبارات التخرج المتحرك -->
             <div class="mt-8 overflow-hidden rounded-2xl bg-midnight/75 border border-champagne/25 py-3">
               <div class="marquee-track gap-10 text-xs sm:text-sm text-champagne px-4">
                 <span>✦ مهندسة الأمن السيبراني فاطمة</span>
@@ -544,96 +484,27 @@
                 <span>✦ أغنية التخرج</span>
               </div>
             </div>
-
-            <!-- مؤشرات التميز -->
-            <div class="mt-8 pt-8 border-t border-champagne/20 grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div class="p-4 rounded-2xl bg-midnight/65 border border-lavender/20 text-center">
-                <div class="font-cinzel text-2xl sm:text-3xl font-bold text-champagne">2027</div>
-                <div class="text-xs sm:text-sm text-softpink/85 mt-1">عام التخرج والتألق</div>
-              </div>
-              <div class="p-4 rounded-2xl bg-midnight/65 border border-lavender/20 text-center">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-lavender">100%</div>
-                <div class="text-xs sm:text-sm text-softpink/85 mt-1">همّة عالية وطموح لا يحدّ</div>
-              </div>
-              <div class="p-4 rounded-2xl bg-midnight/65 border border-lavender/20 text-center">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-champagne">256-BIT</div>
-                <div class="text-xs sm:text-sm text-softpink/85 mt-1">إصرار محصّن بالمعرفة</div>
-              </div>
-              <div class="p-4 rounded-2xl bg-midnight/65 border border-lavender/20 text-center">
-                <div class="font-cinzel text-2xl sm:text-3xl font-bold text-softpink">∞</div>
-                <div class="text-xs sm:text-sm text-softpink/85 mt-1">بدايات مشرقة تنتظركِ</div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           القسم 2: أسطوانة الفينيل وأغنية «أغنية التخرج» (تتحرك تلقائياً عند الفتح)
-      ========================================================== -->
+      <!-- القسم 2: أسطوانة الفينيل -->
       <section id="melody-player" class="reveal-section py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 relative overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-5 flex justify-center">
               <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-gradient-to-br from-[#240F17] to-[#12070B] border border-champagne/35 shadow-[0_25px_60px_rgba(0,0,0,0.75)] flex items-center justify-center p-4">
-                <span class="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-champagne/50"></span>
-                <span class="absolute top-3 left-3 w-2.5 h-2.5 rounded-full bg-champagne/50"></span>
-                <span class="absolute bottom-3 right-3 w-2.5 h-2.5 rounded-full bg-champagne/50"></span>
-                <span class="absolute bottom-3 left-3 w-2.5 h-2.5 rounded-full bg-champagne/50"></span>
-
                 <div id="vinylDisc" class="vinyl-disc relative w-full h-full rounded-full shadow-[0_0_40px_rgba(0,0,0,0.9)] flex items-center justify-center">
                   <svg class="w-full h-full" viewBox="0 0 360 360" role="img" aria-label="أسطوانة فينيل باسم فاطمة">
-                    <defs>
-                      <linearGradient id="vinylSheen" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#240F17" />
-                        <stop offset="30%" stop-color="#12070B" />
-                        <stop offset="50%" stop-color="#421723" />
-                        <stop offset="70%" stop-color="#12070B" />
-                        <stop offset="100%" stop-color="#29111A" />
-                      </linearGradient>
-                      <radialGradient id="emeraldLabel" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#9E2A47" />
-                        <stop offset="65%" stop-color="#6E1D32" />
-                        <stop offset="100%" stop-color="#420F1C" />
-                      </radialGradient>
-                      <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FFF6E0" />
-                        <stop offset="45%" stop-color="#E8C28F" />
-                        <stop offset="100%" stop-color="#B88A52" />
-                      </linearGradient>
-                    </defs>
-
-                    <circle cx="180" cy="180" r="175" fill="url(#goldRim)" />
-                    <circle cx="180" cy="180" r="170" fill="url(#vinylSheen)" />
-
-                    <g fill="none" stroke="rgba(245,220,227,0.11)" stroke-width="0.9">
-                      <circle cx="180" cy="180" r="160" />
-                      <circle cx="180" cy="180" r="144" />
-                      <circle cx="180" cy="180" r="128" />
-                      <circle cx="180" cy="180" r="112" />
-                      <circle cx="180" cy="180" r="96" />
-                      <circle cx="180" cy="180" r="80" />
-                    </g>
-
-                    <path d="M180 180 L65 55 A168 168 0 0 1 125 22 Z" fill="rgba(255,255,255,0.06)" />
-                    <path d="M180 180 L295 305 A168 168 0 0 1 235 338 Z" fill="rgba(255,255,255,0.06)" />
-
-                    <circle cx="180" cy="180" r="68" fill="url(#goldRim)" />
-                    <circle cx="180" cy="180" r="64" fill="url(#emeraldLabel)" />
-                    <circle cx="180" cy="180" r="58" fill="none" stroke="rgba(232,194,143,0.55)" stroke-width="1" stroke-dasharray="3 3" />
-
-                    <text x="180" y="164" text-anchor="middle" fill="#E8C28F" font-family="Cinzel, serif" font-weight="800" font-size="34">F</text>
-                    <text x="180" y="212" text-anchor="middle" fill="#F5DCE3" font-family="Cinzel, serif" font-weight="700" font-size="8.5" letter-spacing="1.8">GRADUATION 2027</text>
-
-                    <circle cx="180" cy="180" r="9" fill="#170A0F" stroke="#E8C28F" stroke-width="2" />
+                    <circle cx="180" cy="180" r="175" fill="#E8C28F" />
+                    <circle cx="180" cy="180" r="170" fill="#1B0C12" />
+                    <circle cx="180" cy="180" r="64" fill="#6E1D32" />
+                    <text x="180" y="190" text-anchor="middle" fill="#E8C28F" font-family="Cinzel, serif" font-weight="800" font-size="34">F</text>
                   </svg>
                 </div>
-
                 <svg id="tonearmSvg" class="tonearm absolute top-2 right-2 w-24 h-44 pointer-events-none z-20" viewBox="0 0 120 200" aria-hidden="true">
                   <circle cx="94" cy="30" r="18" fill="#2E131D" stroke="#E8C28F" stroke-width="2.5" />
-                  <circle cx="94" cy="30" r="8" fill="#E8C28F" />
-                  <path d="M94 30 L74 135 L54 166" fill="none" stroke="#E8C28F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-                  <rect x="44" y="160" width="14" height="22" rx="3" transform="rotate(28 51 171)" fill="#6E1D32" stroke="#E8C28F" stroke-width="1.5" />
+                  <path d="M94 30 L74 135 L54 166" fill="none" stroke="#E8C28F" stroke-width="4" stroke-linecap="round" />
                 </svg>
               </div>
             </div>
@@ -647,7 +518,7 @@
                   A MELODY FOR FATIMAH
                 </h2>
                 <p class="text-softpink/85 text-sm sm:text-base">
-                  تدور الأسطوانة مع أغنية «أغنية التخرج» لترافق فرحة تخرجكِ منذ لحظة الدخول.
+                  اضغطي زر التشغيل بعد رفع صوت الجهاز لتشغيل ملف <code dir="ltr" class="font-mono text-champagne">song.mp3</code>.
                 </p>
               </div>
 
@@ -664,7 +535,7 @@
                          class="w-full accent-[#E8C28F] h-1.5 bg-royal/40 rounded-lg cursor-pointer" />
                   <div dir="ltr" class="flex justify-between font-mono text-[11px] text-lavender/75">
                     <span id="currentTimeLabel">00:00</span>
-                    <span id="durationTimeLabel">03:15</span>
+                    <span id="durationTimeLabel">00:00</span>
                   </div>
                 </div>
               </div>
@@ -672,19 +543,10 @@
               <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
                 <button id="vinylPlayPauseBtn" type="button" aria-label="تشغيل أو إيقاف الموسيقى"
                         class="btn-luxury px-7 py-3.5 rounded-2xl font-bold text-white inline-flex items-center gap-3 cursor-pointer">
-                  <svg id="playIconSvg" class="w-5 h-5 text-champagne" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                  <svg id="pauseIconSvg" class="w-5 h-5 text-champagne hidden" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
-                  </svg>
                   <span id="playBtnLabel">تشغيل أغنية التخرج</span>
                 </button>
 
                 <div class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-midnight/80 border border-lavender/25">
-                  <svg class="w-4 h-4 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                  </svg>
                   <input id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.9" aria-label="مستوى الصوت"
                          class="w-24 accent-[#E8C28F] h-1.5 bg-royal/40 rounded-lg cursor-pointer" />
                 </div>
@@ -694,418 +556,97 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           القسم 3: وثيقة التخرج الرقمية الموثّقة
-      ========================================================== -->
+      <!-- القسم 3: وثيقة التخرج -->
       <section id="certificate" class="reveal-section py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-          <div class="cert-frame rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
-            <svg class="absolute top-3 right-3 w-16 h-16 text-champagne/65 pointer-events-none" viewBox="0 0 64 64" fill="none">
-              <path d="M4 4 H56 M4 4 V56 M12 12 H42 M12 12 V42" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="12" cy="12" r="3" fill="currentColor" />
-            </svg>
-            <svg class="absolute top-3 left-3 w-16 h-16 text-champagne/65 pointer-events-none -scale-x-100" viewBox="0 0 64 64" fill="none">
-              <path d="M4 4 H56 M4 4 V56 M12 12 H42 M12 12 V42" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="12" cy="12" r="3" fill="currentColor" />
-            </svg>
-            <svg class="absolute bottom-3 right-3 w-16 h-16 text-champagne/65 pointer-events-none -scale-y-100" viewBox="0 0 64 64" fill="none">
-              <path d="M4 4 H56 M4 4 V56 M12 12 H42 M12 12 V42" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="12" cy="12" r="3" fill="currentColor" />
-            </svg>
-            <svg class="absolute bottom-3 left-3 w-16 h-16 text-champagne/65 pointer-events-none scale-[-1]" viewBox="0 0 64 64" fill="none">
-              <path d="M4 4 H56 M4 4 V56 M12 12 H42 M12 12 V42" stroke="currentColor" stroke-width="1.5" />
-              <circle cx="12" cy="12" r="3" fill="currentColor" />
-            </svg>
-
-            <div class="relative z-10 text-center max-w-3xl mx-auto space-y-6">
-              <div class="inline-flex flex-col items-center">
-                <div class="w-16 h-16 rounded-full bg-gradient-to-b from-champagne/25 to-royal/35 border border-champagne flex items-center justify-center shadow-[0_0_25px_rgba(232,194,143,0.3)] mb-3">
-                  <svg class="w-8 h-8 text-champagne" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
-                <span class="text-xs sm:text-sm font-bold tracking-wider text-champagne">شهادة التخرج الرقمية الموثّقة</span>
-                <span dir="ltr" class="font-cinzel text-xs tracking-[0.25em] text-lavender mt-0.5">GRADUATION 2027 • CLASS OF 2027</span>
-              </div>
-
-              <div class="space-y-2">
-                <p class="text-softpink/85 text-sm sm:text-base">تُمنح هذه الوثيقة التقديرية بكل تميّز واعتزاز إلى الخريجة المتألقة</p>
-                <h2 class="text-4xl sm:text-5xl font-amiri font-bold text-gold-gradient py-1">فاطمة</h2>
-                <p dir="ltr" class="font-cinzel text-lg sm:text-2xl font-bold tracking-[0.18em] text-softpink">
-                  FATIMAH — CYBERSECURITY GRADUATE
-                </p>
-              </div>
-
-              <p class="text-sm sm:text-base text-softpink/85 leading-relaxed max-w-2xl mx-auto">
-                احتفاءً بإتمامها مسيرتها الجامعية في تخصص <strong class="text-champagne font-bold">الأمن السيبراني</strong> لعام <strong class="text-champagne font-bold">2027</strong>، وتقديراً لعزيمتها الصادقة وشغفها الذي يمهّد لها مستقبلاً زاهراً بالإنجازات.
-              </p>
-
-              <div class="pt-4 border-t border-champagne/25 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
-                <div class="flex items-center gap-2">
-                  <span class="text-lavender">بصمة التوثيق:</span>
-                  <code dir="ltr" class="font-mono text-champagne bg-midnight/80 px-3 py-1 rounded-lg border border-champagne/30">F4T1M4-2027-PRIDE-CYBER</code>
-                </div>
-
-                <div class="flex items-center gap-2.5">
-                  <button type="button" id="celebrateCertBtn"
-                          class="px-4 py-2 rounded-xl bg-royal/45 hover:bg-royal/70 border border-champagne/45 text-champagne font-semibold transition-all cursor-pointer">
-                    ✨ احتفاء بالشهادة
-                  </button>
-                  <button type="button" onclick="window.print()"
-                          class="px-4 py-2 rounded-xl bg-midnight/80 hover:bg-midnight border border-lavender/35 text-softpink font-medium transition-all cursor-pointer">
-                    طباعة / حفظ PDF
-                  </button>
-                </div>
-              </div>
-            </div>
+        <div class="max-w-6xl mx-auto cert-frame rounded-3xl p-6 sm:p-10 lg:p-12 text-center space-y-6">
+          <span class="text-xs sm:text-sm font-bold tracking-wider text-champagne">شهادة التخرج الرقمية الموثّقة</span>
+          <h2 class="text-4xl sm:text-5xl font-amiri font-bold text-gold-gradient">فاطمة</h2>
+          <p class="text-sm sm:text-base text-softpink/85 leading-relaxed max-w-2xl mx-auto">
+            احتفاءً بإتمام مسيرتها في تخصص <strong class="text-champagne">الأمن السيبراني</strong> لعام <strong class="text-champagne">2027</strong>.
+          </p>
+          <div class="pt-4 border-t border-champagne/25 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="celebrateCertBtn" class="px-4 py-2 rounded-xl bg-royal/45 border border-champagne/45 text-champagne font-semibold cursor-pointer">
+              ✨ احتفاء بالشهادة
+            </button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-midnight/80 border border-lavender/35 text-softpink font-medium cursor-pointer">
+              طباعة / حفظ PDF
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           القسم 4: نجوم التخرج التفاعلية
-      ========================================================== -->
+      <!-- القسم 4: نجوم التخرج -->
       <section id="stars-bouquet" class="reveal-section py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/30 space-y-8">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <span dir="ltr" class="font-mono text-xs tracking-widest text-champagne uppercase px-3 py-1 rounded-full border border-champagne/30 bg-royal/25">
-              CONSTELLATION_OF_PRIDE // STARS
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-gold-gradient">
-              نجوم التخرج المضيئة لفاطمة
-            </h2>
-            <p class="text-softpink/80 text-sm sm:text-base">
-              المسي كل نجمة لتفتحي بطاقة تهنئة مخصصة لكِ.
-            </p>
-          </div>
-
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            <button type="button"
-                    data-title="نجمة التميّز"
-                    data-note="لأن حضوركِ يترك بصمةً لا تُنسى؛ تجمعين بين قوة المعرفة ورقيّ الروح في كل خطوة."
-                    class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-champagne/35 text-center space-y-3 cursor-pointer focus:outline-none">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-royal/40 border border-champagne/40 flex items-center justify-center text-3xl text-champagne">★</div>
-              <div class="font-bold text-champagne text-base">نجمة التميّز</div>
-              <div class="text-xs text-softpink/70">اضغطي للفتح</div>
+            <button type="button" data-title="نجمة التميّز" data-note="حضوركِ يترك بصمةً لا تُنسى." class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-champagne/35 text-center space-y-2 cursor-pointer">
+              <div class="text-3xl text-champagne">★</div>
+              <div class="font-bold text-champagne">نجمة التميّز</div>
             </button>
-
-            <button type="button"
-                    data-title="نجمة الطموح"
-                    data-note="همّتكِ العالية في عالم الأمن السيبراني تفتح لكِ أبواب الإبداع، وتجعل من اجتهادكِ قصة نجاح ملهمة."
-                    class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-lavender/35 text-center space-y-3 cursor-pointer focus:outline-none">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-royal/40 border border-lavender/40 flex items-center justify-center text-3xl text-champagne">✦</div>
-              <div class="font-bold text-softpink text-base">نجمة الطموح</div>
-              <div class="text-xs text-lavender/80">اضغطي للفتح</div>
+            <button type="button" data-title="نجمة الطموح" data-note="همّتكِ العالية تفتح لكِ أبواب الإبداع." class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-lavender/35 text-center space-y-2 cursor-pointer">
+              <div class="text-3xl text-champagne">✦</div>
+              <div class="font-bold text-softpink">نجمة الطموح</div>
             </button>
-
-            <button type="button"
-                    data-title="نجمة الإتقان"
-                    data-note="في أدق التفاصيل تظهر بصمتكِ؛ تخرّجكِ اليوم هو تتويج لسهركِ وعزيمتكِ التي لا تلين."
-                    class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-champagne/35 text-center space-y-3 cursor-pointer focus:outline-none">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-royal/40 border border-champagne/40 flex items-center justify-center text-3xl text-champagne">✧</div>
-              <div class="font-bold text-champagne text-base">نجمة الإتقان</div>
-              <div class="text-xs text-softpink/70">اضغطي للفتح</div>
+            <button type="button" data-title="نجمة الإتقان" data-note="تخرّجكِ تتويج لسهركِ وعزيمتكِ." class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-champagne/35 text-center space-y-2 cursor-pointer">
+              <div class="text-3xl text-champagne">✧</div>
+              <div class="font-bold text-champagne">نجمة الإتقان</div>
             </button>
-
-            <button type="button"
-                    data-title="نجمة ٢٠٢٧"
-                    data-note="عام ٢٠٢٧ ليس نهاية الطريق، بل بوابة إنجازاتكِ الكبرى ومستقبلكِ الذي يليق بكِ يا فاطمة."
-                    class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-lavender/35 text-center space-y-3 cursor-pointer focus:outline-none">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-royal/40 border border-lavender/40 flex items-center justify-center text-3xl text-champagne">✨</div>
-              <div class="font-bold text-softpink text-base">نجمة ٢٠٢٧</div>
-              <div class="text-xs text-lavender/80">اضغطي للفتح</div>
+            <button type="button" data-title="نجمة ٢٠٢٧" data-note="عام ٢٠٢٧ بوابة إنجازاتكِ الكبرى." class="star-card glass-card-hover p-6 rounded-3xl bg-midnight/75 border border-lavender/35 text-center space-y-2 cursor-pointer">
+              <div class="text-3xl text-champagne">✨</div>
+              <div class="font-bold text-softpink">نجمة ٢٠٢٧</div>
             </button>
           </div>
-
-          <div id="starDisplay" class="p-6 rounded-2xl bg-gradient-to-l from-royal/30 via-midnight/85 to-royal/30 border border-champagne/40 text-center space-y-2 transition-all">
+          <div id="starDisplay" class="p-6 rounded-2xl bg-midnight/85 border border-champagne/40 text-center space-y-2">
             <div id="starTitle" class="font-amiri text-2xl font-bold text-champagne">اختاري نجمة من السماء</div>
-            <p id="starText" class="text-sm sm:text-base text-softpink/90 max-w-2xl mx-auto leading-relaxed">
-              كل نجمة هنا تحمل لكِ أمنية صادقة بمناسبة تخرجكِ.
-            </p>
+            <p id="starText" class="text-sm sm:text-base text-softpink/90">كل نجمة هنا تحمل لكِ أمنية صادقة بمناسبة تخرجكِ.</p>
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           القسم 5: ركائز التخصص والمصفوفة التفاعلية
-      ========================================================== -->
+      <!-- القسم 5: ركائز التخصص -->
       <section id="journey" class="reveal-section py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto space-y-8">
-          <div class="text-center max-w-2xl mx-auto space-y-2">
-            <span dir="ltr" class="font-mono text-xs tracking-widest text-champagne uppercase px-3 py-1 rounded-full border border-champagne/30 bg-royal/25">
-              CYBERSECURITY_DOMAINS // PILLARS
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-bold text-aqua-gradient">
-              ركائز الإنجاز في الأمن السيبراني
-            </h2>
-            <p class="text-softpink/80 text-sm sm:text-base">
-              أربعة أركان رقمية تعكس شغف فاطمة المعرفي ورؤيتها في حماية البيانات وبناء بيئات تقنية آمنة.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <article class="glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-royal/40 border border-champagne/40 flex items-center justify-center text-champagne mb-5">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                </div>
-                <div dir="ltr" class="font-mono text-[11px] text-lavender/80 mb-1">INFO_SEC // ENCRYPTION</div>
-                <h3 class="text-xl font-bold text-champagne mb-2.5">أمن المعلومات</h3>
-                <p class="text-sm text-softpink/80 leading-relaxed">
-                  صون سرية البيانات وموثوقيتها عبر أساليب التشفير المتقدمة وسياسات الحوكمة الرقمية المحكمة.
-                </p>
-              </div>
-              <div class="mt-5 pt-3 border-t border-lavender/15 flex items-center justify-between text-xs text-lavender">
-                <span>السرية والموثوقية</span>
-                <span class="font-mono text-champagne">AES-256</span>
-              </div>
-            </article>
-
-            <article class="glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-royal/40 border border-champagne/40 flex items-center justify-center text-champagne mb-5">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-                  </svg>
-                </div>
-                <div dir="ltr" class="font-mono text-[11px] text-lavender/80 mb-1">NET_DEFENSE // ARCHITECTURE</div>
-                <h3 class="text-xl font-bold text-champagne mb-2.5">أمن الشبكات</h3>
-                <p class="text-sm text-softpink/80 leading-relaxed">
-                  هندسة البنى الشبكية الآمنة ورصد مسارات الاتصال لاكتشاف المخاطر والتصدي لها بكفاءة عالية.
-                </p>
-              </div>
-              <div class="mt-5 pt-3 border-t border-lavender/15 flex items-center justify-between text-xs text-lavender">
-                <span>الحصانة الشبكية</span>
-                <span class="font-mono text-champagne">ZERO-TRUST</span>
-              </div>
-            </article>
-
-            <article class="glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-royal/40 border border-champagne/40 flex items-center justify-center text-champagne mb-5">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                </div>
-                <div dir="ltr" class="font-mono text-[11px] text-lavender/80 mb-1">DIGITAL_FORENSICS // INTEL</div>
-                <h3 class="text-xl font-bold text-champagne mb-2.5">التحليل الرقمي</h3>
-                <p class="text-sm text-softpink/80 leading-relaxed">
-                  قراءة المؤشرات الرقمية وتحليل الأنماط بدقة ومنهجية لاستخلاص الحقائق وتعزيز الجاهزية الوقائية.
-                </p>
-              </div>
-              <div class="mt-5 pt-3 border-t border-lavender/15 flex items-center justify-between text-xs text-lavender">
-                <span>الرؤية التحليلية</span>
-                <span class="font-mono text-champagne">DEEP-TRACE</span>
-              </div>
-            </article>
-
-            <article class="glass-panel glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
-              <div>
-                <div class="w-12 h-12 rounded-2xl bg-royal/40 border border-champagne/40 flex items-center justify-center text-champagne mb-5">
-                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <div dir="ltr" class="font-mono text-[11px] text-lavender/80 mb-1">CYBER_SHIELD // RESILIENCE</div>
-                <h3 class="text-xl font-bold text-champagne mb-2.5">الحماية السيبرانية</h3>
-                <p class="text-sm text-softpink/80 leading-relaxed">
-                  تشييد منظومات دفاع متكاملة واستجابة مرنة تضمن استمرارية الأعمال وأمان الفضاء الإلكتروني.
-                </p>
-              </div>
-              <div class="mt-5 pt-3 border-t border-lavender/15 flex items-center justify-between text-xs text-lavender">
-                <span>الدرع المتكامل</span>
-                <span class="font-mono text-champagne">SHIELD-ON</span>
-              </div>
-            </article>
-          </div>
-
-          <!-- مصفوفة الحماية التفاعلية وسداسي رواد التميز -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
-                <div>
-                  <h3 class="text-lg sm:text-xl font-bold text-champagne">مصفوفة الحماية التفاعلية</h3>
-                  <p class="text-xs sm:text-sm text-softpink/75">حرّكي المؤشر أو اضغطي داخل الشبكة لمحاكاة نبضات الحماية</p>
-                </div>
-                <span dir="ltr" class="font-mono text-xs px-3 py-1 rounded-full bg-midnight/80 border border-lavender/30 text-lavender">
-                  NODES: ACTIVE
-                </span>
-              </div>
-
-              <div class="relative w-full h-64 sm:h-72 rounded-2xl bg-midnight/80 border border-lavender/20 overflow-hidden">
-                <canvas id="networkCanvas" class="w-full h-full block cursor-crosshair"></canvas>
-                <div dir="ltr" class="absolute bottom-2 left-3 font-mono text-[10px] text-lavender/40 pointer-events-none">
-                  01000110 01000001 01010100 01001001 01001101 01000001 01001000
-                </div>
-              </div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-6">
+            <div class="relative w-full h-64 rounded-2xl bg-midnight/80 border border-lavender/20 overflow-hidden">
+              <canvas id="networkCanvas" class="w-full h-full block"></canvas>
             </div>
-
-            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col items-center justify-between text-center">
-              <div class="w-full flex items-center justify-between mb-2">
-                <h3 class="text-lg sm:text-xl font-bold text-champagne">رواد التميز</h3>
-                <span class="text-xs text-lavender">بصمة شخصية</span>
-              </div>
-
-              <svg class="w-full max-w-[280px] h-auto my-2" viewBox="0 0 280 250" role="img" aria-label="مخطط سمات التميز لفاطمة">
-                <polygon points="140,30 220,76 220,168 140,214 60,168 60,76" fill="rgba(110,29,50,0.18)" stroke="rgba(201,122,141,0.45)" stroke-width="1.5" />
-                <polygon points="140,58 196,90 196,154 140,186 84,154 84,90" fill="rgba(232,194,143,0.12)" stroke="rgba(232,194,143,0.45)" stroke-width="1.2" />
-                <polygon points="140,86 172,104 172,140 140,158 108,140 108,104" fill="rgba(245,220,227,0.15)" stroke="#E8C28F" stroke-width="1.5" />
-
-                <line x1="140" y1="30" x2="140" y2="214" stroke="rgba(232,194,143,0.22)" stroke-width="1" />
-                <line x1="60" y1="76" x2="220" y2="168" stroke="rgba(232,194,143,0.22)" stroke-width="1" />
-                <line x1="220" y1="76" x2="60" y2="168" stroke="rgba(232,194,143,0.22)" stroke-width="1" />
-
-                <circle cx="140" cy="30" r="4.5" fill="#E8C28F" />
-                <circle cx="220" cy="76" r="4.5" fill="#C97A8D" />
-                <circle cx="220" cy="168" r="4.5" fill="#E8C28F" />
-                <circle cx="140" cy="214" r="4.5" fill="#F5DCE3" />
-                <circle cx="60" cy="168" r="4.5" fill="#E8C28F" />
-                <circle cx="60" cy="76" r="4.5" fill="#C97A8D" />
-
-                <rect x="124" y="106" width="32" height="32" rx="8" fill="#28111A" stroke="#E8C28F" stroke-width="1.5" />
-                <path d="M135 120 V116 A5 5 0 0 1 145 116 V120" fill="none" stroke="#E8C28F" stroke-width="1.6" />
-                <rect x="132" y="120" width="16" height="12" rx="2.5" fill="#E8C28F" />
-
-                <text x="140" y="18" text-anchor="middle" fill="#F5DCE3" font-size="12" font-weight="700">الذكاء التحليلي</text>
-                <text x="232" y="172" text-anchor="start" fill="#F5DCE3" font-size="11.5" font-weight="600">جمالية الأنظمة</text>
-                <text x="140" y="236" text-anchor="middle" fill="#F5DCE3" font-size="12" font-weight="700">الدقة والإتقان</text>
-                <text x="48" y="172" text-anchor="end" fill="#F5DCE3" font-size="11.5" font-weight="600">القيادة والتواصل</text>
-              </svg>
-
-              <div class="px-4 py-2 rounded-full bg-royal/35 border border-champagne/35 text-xs sm:text-sm text-softpink font-medium">
-                أنتِ مزيج من القوة واللطف 🤍
-              </div>
-            </div>
+          </div>
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex items-center justify-center text-center text-softpink">
+            أنتِ مزيج من القوة واللطف 🤍
           </div>
         </div>
       </section>
 
-      <!-- =========================================================
-           القسم 6: هديتكِ الرقمية والرسالة المشفّرة
-      ========================================================== -->
+      <!-- القسم 6: الهدية والرسالة -->
       <section id="gift-letter" class="reveal-section py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
-
-          <!-- صندوق الهدية -->
-          <div id="gift" class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 text-center space-y-6 relative overflow-hidden">
-            <div class="space-y-2">
-              <span dir="ltr" class="font-mono text-xs tracking-widest text-champagne uppercase px-3 py-1 rounded-full border border-champagne/30 bg-royal/25">
-                DIGITAL_GIFT // SURPRISE
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-bold text-gold-gradient">
-                هديتكِ الرقمية الخاصة
-              </h2>
-              <p class="text-sm text-softpink/80">
-                اضغطي على صندوق الهدية لفتح مفاجأة التخرج الذهبية.
-              </p>
-            </div>
-
-            <div id="giftBoxWrapper" class="relative py-6 flex flex-col items-center justify-center min-h-[270px]">
-              <button id="openGiftBtn" type="button" aria-label="فتح صندوق الهدية"
-                      class="relative w-44 h-44 flex flex-col items-center justify-center cursor-pointer group focus:outline-none">
-                <div class="absolute inset-0 rounded-full bg-champagne/20 blur-2xl group-hover:bg-champagne/35 transition-all"></div>
-
-                <div class="gift-lid relative z-20 w-40 h-11 rounded-xl bg-gradient-to-r from-royal via-[#8A243E] to-royal border border-champagne shadow-lg flex items-center justify-center">
-                  <div class="w-6 h-full bg-gradient-to-b from-[#FFF5DC] to-champagne"></div>
-                  <div class="absolute -top-5 flex items-center justify-center">
-                    <span class="w-7 h-5 rounded-full border-2 border-champagne bg-royal/80 -ml-1 rotate-[-18deg]"></span>
-                    <span class="w-3.5 h-3.5 rounded-full bg-champagne z-10"></span>
-                    <span class="w-7 h-5 rounded-full border-2 border-champagne bg-royal/80 -mr-1 rotate-[18deg]"></span>
-                  </div>
-                </div>
-
-                <div class="relative z-10 w-36 h-28 -mt-1 rounded-b-2xl bg-gradient-to-b from-[#561626] to-midnight border-x border-b border-champagne/70 shadow-2xl flex items-center justify-center overflow-hidden">
-                  <div class="w-6 h-full bg-gradient-to-b from-champagne to-champagneDeep"></div>
-                  <span class="absolute font-cinzel text-xs font-bold text-midnight bg-champagne px-2 py-0.5 rounded">2027</span>
-                </div>
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 text-center space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-gold-gradient">هديتكِ الرقمية الخاصة</h2>
+            <div id="giftBoxWrapper" class="space-y-4">
+              <button id="openGiftBtn" type="button" class="btn-luxury px-6 py-4 rounded-2xl font-bold text-white cursor-pointer">
+                🎁 افتحي صندوق الهدية
               </button>
-
-              <p id="giftPromptText" class="text-xs text-champagne mt-4 animate-pulse">
-                ✨ انقري على الصندوق لفتح هديتكِ ✨
-              </p>
-
-              <div id="giftRevealCard" class="gift-reveal-card mt-4 w-full p-5 rounded-2xl bg-midnight/90 border border-champagne/50 text-center space-y-3 shadow-2xl">
-                <div class="w-12 h-12 mx-auto rounded-full bg-champagne/20 border border-champagne flex items-center justify-center text-2xl">
-                  🗝️
-                </div>
+              <p id="giftPromptText" class="text-xs text-champagne">انقري لفتح هديتكِ</p>
+              <div id="giftRevealCard" class="gift-reveal-card p-5 rounded-2xl bg-midnight/90 border border-champagne/50 space-y-2">
                 <h3 class="text-lg font-bold text-champagne">مفتاح النجاح الذهبي</h3>
-                <p class="text-xs sm:text-sm text-softpink/90 leading-relaxed">
-                  <strong class="text-champagne">المفتاح العام:</strong> ابتسامتكِ وأثرها الطيب في كل مكان.<br />
-                  <strong class="text-lavender">المفتاح الخاص:</strong> شغفكِ بالأمن السيبراني وطموحكِ الذي لا يعرف حدوداً.
-                </p>
-                <div class="pt-2 border-t border-champagne/20">
-                  <span class="text-xs text-champagne/90">إهداء من القلب — </span>
-                  <span dir="ltr" class="text-sm text-champagne font-semibold">✨ 𝓜𝓪𝓻𝔂 ✨</span>
-                </div>
+                <p class="text-xs sm:text-sm text-softpink/90">إهداء من القلب — <span dir="ltr">✨ 𝓜𝓪𝓻𝔂 ✨</span></p>
               </div>
             </div>
           </div>
 
-          <!-- المظروف والرسالة المشفّرة -->
-          <div id="letter" class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 space-y-6 relative overflow-hidden">
-            <div class="text-center space-y-2">
-              <span dir="ltr" class="font-mono text-xs tracking-widest text-champagne uppercase px-3 py-1 rounded-full border border-champagne/30 bg-royal/25">
-                ENCRYPTED_MESSAGE // LETTER
-              </span>
-              <h2 class="text-2xl sm:text-3xl font-bold text-aqua-gradient">
-                رسالة خاصة إلى فاطمة
-              </h2>
-              <p class="text-sm text-softpink/80">
-                مظروف رقمي مختوم بعناية — اضغطي لفك التشفير وقراءة الإهداء.
-              </p>
-            </div>
-
-            <div id="envelopeContainer" class="space-y-5">
-              <div class="relative mx-auto max-w-md rounded-2xl bg-gradient-to-br from-[#2B121B] to-[#14080D] border border-champagne/45 p-6 shadow-xl overflow-hidden">
-                <div class="envelope-flap absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-royal/70 to-transparent border-b border-champagne/30 pointer-events-none"></div>
-
-                <div class="relative z-10 flex flex-col items-center text-center space-y-4 py-2">
-                  <button id="decryptLetterBtn" type="button"
-                          class="w-16 h-16 rounded-full bg-gradient-to-br from-champagne to-champagneDeep text-midnight font-cinzel font-extrabold text-xl shadow-[0_0_25px_rgba(232,194,143,0.5)] flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
-                          aria-label="فك تشفير الرسالة">
-                    F
-                  </button>
-
-                  <div class="space-y-1">
-                    <div dir="ltr" class="font-mono text-xs text-champagne">CIPHER: AES-256-FATIMAH</div>
-                    <p class="text-xs text-softpink/80">رسالة تهنئة مشفّرة بمناسبة تخرج ٢٠٢٧</p>
-                  </div>
-
-                  <button id="decryptLetterTextBtn" type="button"
-                          class="btn-luxury px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white cursor-pointer">
-                    <span id="decryptBtnLabel">فك التشفير وقراءة الرسالة</span>
-                  </button>
-                </div>
-              </div>
-
+          <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-champagne/35 space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-bold text-aqua-gradient text-center">رسالة خاصة إلى فاطمة</h2>
+            <div id="envelopeContainer" class="space-y-4 text-center">
+              <button id="decryptLetterTextBtn" type="button" class="btn-luxury px-6 py-3 rounded-xl text-sm font-bold text-white cursor-pointer">
+                <span id="decryptBtnLabel">فك التشفير وقراءة الرسالة</span>
+              </button>
               <div class="secret-letter-paper">
-                <article class="p-6 sm:p-8 rounded-2xl bg-[#210D15]/95 border border-champagne/45 space-y-4 shadow-inner">
-                  <div class="flex items-center justify-between border-b border-champagne/20 pb-3">
-                    <span class="font-amiri text-2xl font-bold text-champagne">إلى فاطمة..</span>
-                    <span dir="ltr" class="font-mono text-[11px] text-emerald-400">DECRYPTED ✓</span>
-                  </div>
-
-                  <div class="space-y-3 text-sm sm:text-base text-softpink/90 leading-loose">
-                    <p>
-                      بين شغفكِ وحمايتكِ للعالم الرقمي في مجال <strong class="text-champagne">الأمن السيبراني</strong>، وعطائكِ الصادق وحضوركِ الدافئ الذي يترك أجمل أثر في كل مكان وقلب..
-                    </p>
-                    <p>
-                      يأتي اليوم الذي تقطفين فيه ثمرة تعبكِ وسهركِ واجتهادكِ، لتثبتي أن الطموح حين يقترن بالإصرار يصنع المستحيل.
-                    </p>
-                    <p>
-                      مباركٌ لكِ هذا التخرج الذي يليق بجهدكِ وروحكِ المعطاءة، ومنها لأعلى المراتب وأجمل البدايات في عام <strong class="text-champagne">٢٠٢٧</strong> وما بعده.
-                    </p>
-                  </div>
-
-                  <div class="pt-4 border-t border-champagne/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span class="text-xs text-lavender">دفعة الأمن السيبراني ٢٠٢٧</span>
-                    <div class="flex items-center gap-2">
-                      
-                      <span dir="ltr" class="text-base sm:text-lg text-champagne font-semibold">✨ 𝓜𝓪𝓻𝔂 ✨</span>
-                    </div>
-                  </div>
+                <article class="p-6 rounded-2xl bg-[#210D15]/95 border border-champagne/45 space-y-3 text-right">
+                  <div class="font-amiri text-2xl font-bold text-champagne">إلى فاطمة..</div>
+                  <p class="text-sm sm:text-base text-softpink/90 leading-loose">
+                    مباركٌ لكِ هذا التخرج في الأمن السيبراني لعام ٢٠٢٧، ومنها لأعلى المراتب.
+                  </p>
+                  <div class="text-left text-champagne font-semibold">✨ 𝓜𝓪𝓻𝔂 ✨</div>
                 </article>
               </div>
             </div>
@@ -1113,62 +654,20 @@
         </div>
       </section>
 
-      <!-- =========================================================
-           القسم 7: شاشة الختام الاحتفالية
-      ========================================================== -->
-      <section id="finalCelebration" class="reveal-section py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto text-center space-y-8 relative z-10">
-          <div class="w-24 h-24 mx-auto rounded-full glass-panel border border-champagne/55 flex items-center justify-center shadow-[0_0_50px_rgba(232,194,143,0.3)] animate-float">
-            <svg class="w-12 h-12 text-champagne" viewBox="0 0 64 64" fill="none">
-              <polygon points="32,12 58,24 32,36 6,24" fill="rgba(232,194,143,0.22)" stroke="#E8C28F" stroke-width="2.2" stroke-linejoin="round" />
-              <path d="M18 30 V42 C18 48 46 48 46 42 V30" stroke="#E8C28F" stroke-width="2.2" />
-              <path d="M54 26 V44" stroke="#E8C28F" stroke-width="2.2" stroke-linecap="round" />
-              <circle cx="54" cy="46" r="2.5" fill="#E8C28F" />
-            </svg>
-          </div>
-
-          <div class="space-y-4">
-            <p dir="ltr" class="font-cinzel text-xs sm:text-sm tracking-[0.35em] text-lavender uppercase">
-              THE FUTURE IS YOURS TO SECURE
-            </p>
-            <h2 class="text-3xl sm:text-5xl font-bold text-gold-gradient leading-snug">
-              اليوم تخرجتِ، وغداً تصنعين مستقبلكِ.
-              <span class="block mt-2 text-softpink">ألف مبروك يا فاطمة.</span>
-            </h2>
-            <p class="text-base sm:text-lg text-champagne/95 pt-1">
-              بكل الحب والاعتزاز.. <span dir="ltr" class="inline-block font-semibold text-champagne">✨ 𝓜𝓪𝓻𝔂 ✨</span>
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button id="grandFireworksBtn" type="button"
-                    class="btn-luxury px-8 py-4 rounded-full text-base sm:text-lg font-bold text-white inline-flex items-center gap-3 cursor-pointer">
-              <span>أطلقي احتفال التخرج</span>
-              <span>✨🎓</span>
-            </button>
-
-            <a href="#home"
-               class="px-6 py-4 rounded-full bg-midnight/80 hover:bg-royal/30 border border-lavender/35 text-sm font-semibold text-softpink hover:text-champagne transition-all">
-              العودة إلى الأعلى ↑
-            </a>
-          </div>
-        </div>
+      <!-- القسم 7: الختام -->
+      <section id="finalCelebration" class="reveal-section py-16 px-4 text-center space-y-6">
+        <h2 class="text-3xl sm:text-5xl font-bold text-gold-gradient">ألف مبروك يا فاطمة.</h2>
+        <button id="grandFireworksBtn" type="button" class="btn-luxury px-8 py-4 rounded-full text-base font-bold text-white cursor-pointer">
+          أطلقي احتفال التخرج ✨🎓
+        </button>
       </section>
     </main>
-
-    <footer class="border-t border-champagne/15 py-8 px-4 text-center text-xs sm:text-sm text-lavender/75">
-      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-        <span dir="ltr" class="font-mono text-champagne">FATIMAH // CYBERSECURITY GRADUATION 2027</span>
-        <span>صُمّم بكل اعتزاز احتفاءً بتخرج فاطمة ٢٠٢٧ • <span dir="ltr" class="text-champagne">✨ 𝓜𝓪𝓻𝔂 ✨</span></span>
-      </div>
-    </footer>
   </div>
 
   <script>
     (() => {
       'use strict';
 
-      /* 1. الإشعارات والنسخ الآمن */
       const toastEl = document.getElementById('toastNotification');
       const toastMsgEl = document.getElementById('toastMessage');
       let toastTimeout = null;
@@ -1181,33 +680,19 @@
         toastTimeout = setTimeout(() => {
           toastEl.classList.add('opacity-0', 'pointer-events-none');
           toastEl.classList.remove('opacity-100');
-        }, 2800);
+        }, 3200);
       }
 
       document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
           const text = btn.getAttribute('data-copy');
-          if (navigator.clipboard?.writeText) {
-            try {
-              await navigator.clipboard.writeText(text);
-              showToast('تم نسخ بصمة التوثيق: ' + text);
-              return;
-            } catch (_) {}
-          }
-          const tempInput = document.createElement('textarea');
-          tempInput.value = text;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          try { document.execCommand('copy'); } catch (_) {}
-          document.body.removeChild(tempInput);
+          try { await navigator.clipboard.writeText(text); } catch (_) {}
           showToast('تم نسخ بصمة التوثيق: ' + text);
         });
       });
 
-      /* 2. الجزيئات والاحتفال */
       const particleCanvas = document.getElementById('particleCanvas');
       const pCtx = particleCanvas.getContext('2d');
-      let particles = [];
       let burstParticles = [];
 
       function resizeParticleCanvas() {
@@ -1217,69 +702,26 @@
       window.addEventListener('resize', resizeParticleCanvas);
       resizeParticleCanvas();
 
-      const paletteColors = ['#E8C28F', '#C97A8D', '#F5DCE3', '#B3425E'];
-
-      function initAmbientParticles() {
-        const count = Math.min(75, Math.floor((window.innerWidth * window.innerHeight) / 18000));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * particleCanvas.width,
-          y: Math.random() * particleCanvas.height,
-          r: Math.random() * 2.2 + 0.7,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: -Math.random() * 0.45 - 0.12,
-          color: paletteColors[Math.floor(Math.random() * paletteColors.length)],
-          alpha: Math.random() * 0.6 + 0.25,
-        }));
-      }
-      initAmbientParticles();
-
-      function spawnCelebrationBurst(originX = window.innerWidth / 2, originY = window.innerHeight / 2, amount = 70) {
+      function spawnCelebrationBurst(originX = window.innerWidth / 2, originY = window.innerHeight / 2, amount = 60) {
         for (let i = 0; i < amount; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 6 + 2;
+          const speed = Math.random() * 5 + 2;
           burstParticles.push({
-            x: originX,
-            y: originY,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 1.5,
-            r: Math.random() * 3.5 + 1.5,
-            color: i % 2 === 0 ? '#E8C28F' : (i % 3 === 0 ? '#F5DCE3' : '#C97A8D'),
-            life: 1,
-            decay: Math.random() * 0.015 + 0.01,
+            x: originX, y: originY,
+            vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.5,
+            r: Math.random() * 3 + 1.5,
+            color: i % 2 === 0 ? '#E8C28F' : '#C97A8D',
+            life: 1, decay: Math.random() * 0.015 + 0.012,
           });
         }
       }
 
       function animateParticles() {
         pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
-
-        for (const p of particles) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.y < -10) {
-            p.y = particleCanvas.height + 10;
-            p.x = Math.random() * particleCanvas.width;
-          }
-          if (p.x < -10) p.x = particleCanvas.width + 10;
-          if (p.x > particleCanvas.width + 10) p.x = -10;
-
-          pCtx.beginPath();
-          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          pCtx.fillStyle = p.color;
-          pCtx.globalAlpha = p.alpha;
-          pCtx.fill();
-        }
-
         for (let i = burstParticles.length - 1; i >= 0; i--) {
           const b = burstParticles[i];
-          b.x += b.vx;
-          b.y += b.vy;
-          b.vy += 0.08;
-          b.life -= b.decay;
-          if (b.life <= 0) {
-            burstParticles.splice(i, 1);
-            continue;
-          }
+          b.x += b.vx; b.y += b.vy; b.vy += 0.08; b.life -= b.decay;
+          if (b.life <= 0) { burstParticles.splice(i, 1); continue; }
           pCtx.beginPath();
           pCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
           pCtx.fillStyle = b.color;
@@ -1290,15 +732,13 @@
         requestAnimationFrame(animateParticles);
       }
 
-      /* 3. مشغّل الفينيل والصوت (song.mp3) - يبدأ فور فتح الصفحة أو عند أول تفاعل */
+      /* مشغّل الصوت المحلي song.mp3 */
       const vinylDisc = document.getElementById('vinylDisc');
       const tonearmSvg = document.getElementById('tonearmSvg');
       const vinylPlayPauseBtn = document.getElementById('vinylPlayPauseBtn');
       const miniAudioToggleBtn = document.getElementById('miniAudioToggleBtn');
       const miniEqBars = document.getElementById('miniEqBars');
       const miniAudioText = document.getElementById('miniAudioText');
-      const playIconSvg = document.getElementById('playIconSvg');
-      const pauseIconSvg = document.getElementById('pauseIconSvg');
       const playBtnLabel = document.getElementById('playBtnLabel');
       const audioStatusBadge = document.getElementById('audioStatusBadge');
       const volumeSlider = document.getElementById('volumeSlider');
@@ -1321,70 +761,47 @@
         vinylDisc.classList.toggle('is-playing', playing);
         tonearmSvg.classList.toggle('is-playing', playing);
         miniEqBars.classList.toggle('is-eq-active', playing);
-        playIconSvg.classList.toggle('hidden', playing);
-        pauseIconSvg.classList.toggle('hidden', !playing);
         playBtnLabel.textContent = playing ? 'إيقاف مؤقت' : 'تشغيل أغنية التخرج';
         miniAudioText.textContent = playing ? 'يعمل: أغنية التخرج' : 'تشغيل اللحن';
         audioStatusBadge.textContent = playing ? 'PLAYING ♪' : 'PAUSED';
-        audioStatusBadge.classList.toggle('text-champagne', playing);
-        audioStatusBadge.classList.toggle('text-lavender', !playing);
       }
 
-      function playYaHalaSong(silentAutoStart = false) {
+      async function toggleSong(notify = true) {
         songAudio.volume = Number(volumeSlider.value);
-        const playPromise = songAudio.play();
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => {
-              setPlayingVisualState(true);
-              if (!silentAutoStart) showToast('تعمل الآن: أغنية التخرج 🎵');
-            })
-            .catch(() => {
-              setPlayingVisualState(false);
-              if (!silentAutoStart) showToast('تعذّر التشغيل التلقائي؛ اضغطي زر التشغيل مرة أخرى أو تأكدي من رفع song.mp3 في المستودع');
-            });
+        if (!songAudio.paused) {
+          songAudio.pause();
+          return;
+        }
+        try {
+          await songAudio.play();
+          if (notify) showToast('تعمل الآن: أغنية التخرج 🎵');
+        } catch (err) {
+          setPlayingVisualState(false);
+          audioStatusBadge.textContent = 'ERROR';
+          if (notify) showToast('تعذّر تشغيل song.mp3؛ تأكدي من سلامة ترميز الملف');
         }
       }
 
-      function pauseYaHalaSong() {
-        songAudio.pause();
-        setPlayingVisualState(false);
-      }
+      vinylPlayPauseBtn.addEventListener('click', () => toggleSong(true));
+      miniAudioToggleBtn.addEventListener('click', () => toggleSong(true));
+      volumeSlider.addEventListener('input', () => { songAudio.volume = Number(volumeSlider.value); });
 
-      // محاولة التشغيل التلقائي فور تحميل الصفحة + عند أول لمسة أو نقرة في الصفحة
-      function autoStartOnFirstInteraction() {
-        if (!isPlaying) playYaHalaSong(true);
-        document.removeEventListener('pointerdown', autoStartOnFirstInteraction);
-        document.removeEventListener('touchstart', autoStartOnFirstInteraction);
-        document.removeEventListener('keydown', autoStartOnFirstInteraction);
-      }
-      document.addEventListener('pointerdown', autoStartOnFirstInteraction, { once: true });
-      document.addEventListener('touchstart', autoStartOnFirstInteraction, { once: true });
-      document.addEventListener('keydown', autoStartOnFirstInteraction, { once: true });
-
-      vinylPlayPauseBtn.addEventListener('click', () => {
-        if (isPlaying) pauseYaHalaSong();
-        else playYaHalaSong(false);
+      songAudio.addEventListener('loadedmetadata', () => {
+        durationTimeLabel.textContent = formatTime(songAudio.duration);
       });
-
-      miniAudioToggleBtn.addEventListener('click', () => {
-        if (isPlaying) pauseYaHalaSong();
-        else playYaHalaSong(false);
-      });
-
-      volumeSlider.addEventListener('input', () => {
-        songAudio.volume = Number(volumeSlider.value);
-      });
-
       songAudio.addEventListener('timeupdate', () => {
         if (!songAudio.duration) return;
         audioSeekBar.value = (songAudio.currentTime / songAudio.duration) * 100;
         currentTimeLabel.textContent = formatTime(songAudio.currentTime);
         durationTimeLabel.textContent = formatTime(songAudio.duration);
       });
-
-      songAudio.addEventListener('play', () => setPlayingVisualState(true));
+      songAudio.addEventListener('playing', () => setPlayingVisualState(true));
       songAudio.addEventListener('pause', () => setPlayingVisualState(false));
+      songAudio.addEventListener('error', () => {
+        setPlayingVisualState(false);
+        audioStatusBadge.textContent = 'ERROR';
+        showToast('ملف song.mp3 غير متوافق أو غير موجود بجانب index.html');
+      });
 
       audioSeekBar.addEventListener('input', () => {
         if (songAudio.duration) {
@@ -1392,122 +809,50 @@
         }
       });
 
-      /* 4. بوابة البصمة */
-      const hexStreamsEl = document.getElementById('hexStreams');
-      if (hexStreamsEl) {
-        for (let c = 0; c < 6; c++) {
-          const col = document.createElement('div');
-          col.className = 'flex flex-col gap-2 leading-none';
-          let lines = '';
-          for (let r = 0; r < 28; r++) {
-            const hex = Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0').toUpperCase();
-            lines += `<span>0x${hex}</span>`;
-          }
-          col.innerHTML = lines;
-          hexStreamsEl.appendChild(col);
-        }
-      }
-
+      /* بوابة البصمة */
       const openingGate = document.getElementById('openingGate');
       const mainApp = document.getElementById('mainApp');
       const scannerContainer = document.getElementById('scannerContainer');
       const fingerprintTrigger = document.getElementById('fingerprintTrigger');
-      const touchPromptBadge = document.getElementById('touchPromptBadge');
       const scanProgressWrapper = document.getElementById('scanProgressWrapper');
       const scanProgressBar = document.getElementById('scanProgressBar');
       const scanPercentText = document.getElementById('scanPercentText');
-      const scanStatusText = document.getElementById('scanStatusText');
       const ridges = document.querySelectorAll('.fp-ridge');
-
       let isScanning = false;
 
       function runFingerprintEntry() {
         if (isScanning) return;
         isScanning = true;
-
-        // تشغيل الأغنية وتحريك الأسطوانة فوراً
-        playYaHalaSong(true);
-
+        toggleSong(false);
         scannerContainer.classList.add('scanning-active');
         scanProgressWrapper.classList.remove('hidden');
-        fingerprintTrigger.classList.add('ring-2', 'ring-champagne', 'shadow-[0_0_85px_rgba(232,194,143,0.65)]');
-        if (touchPromptBadge) {
-          touchPromptBadge.classList.remove('animate-pulse');
-          touchPromptBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span>جاري قراءة البصمة...</span>';
-        }
 
         let progress = 0;
-        const stages = [
-          { at: 15, text: 'جاري قراءة بصمة الخريجة...' },
-          { at: 45, text: 'فحص مفاتيح التشفير...' },
-          { at: 75, text: 'مطابقة الهوية: FATIMAH...' },
-          { at: 95, text: 'أهلاً بكِ يا فاطمة ✓' },
-        ];
-
         const interval = setInterval(() => {
-          progress += 5;
-          if (progress > 100) progress = 100;
-
+          progress += 10;
           scanProgressBar.style.width = progress + '%';
           scanPercentText.textContent = progress + '%';
-
           const litLevel = Math.ceil((progress / 100) * 5);
-          ridges.forEach(ridge => {
-            if (Number(ridge.dataset.ridge) <= litLevel) ridge.classList.add('lit');
-          });
-
-          for (const st of stages) {
-            if (progress >= st.at) scanStatusText.textContent = st.text;
-          }
-
+          ridges.forEach(r => { if (Number(r.dataset.ridge) <= litLevel) r.classList.add('lit'); });
           if (progress >= 100) {
             clearInterval(interval);
-            setTimeout(() => {
-              openingGate.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
-              mainApp.classList.remove('hidden');
-              requestAnimationFrame(() => {
-                mainApp.classList.remove('opacity-0');
-                spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight * 0.35, 95);
-                initNetworkCanvas();
-              });
-              setTimeout(() => { openingGate.style.display = 'none'; }, 900);
-            }, 350);
+            openingGate.classList.add('opacity-0', 'pointer-events-none');
+            mainApp.classList.remove('hidden');
+            requestAnimationFrame(() => mainApp.classList.remove('opacity-0'));
+            setTimeout(() => { openingGate.style.display = 'none'; }, 700);
           }
-        }, 45);
+        }, 70);
       }
 
       fingerprintTrigger.addEventListener('click', runFingerprintEntry);
-      fingerprintTrigger.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        runFingerprintEntry();
-      }, { passive: false });
 
-      /* 5. النجوم التفاعلية */
+      /* بقية التفاعلات */
       const starTitle = document.getElementById('starTitle');
       const starText = document.getElementById('starText');
       document.querySelectorAll('.star-card').forEach(card => {
         card.addEventListener('click', () => {
           starTitle.textContent = card.dataset.title;
           starText.textContent = card.dataset.note;
-          const rect = card.getBoundingClientRect();
-          spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 35);
-        });
-      });
-
-      /* 6. التنقل وظهور الأقسام */
-      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
-
-      mobileMenuBtn.addEventListener('click', () => {
-        const isOpen = !mobileNavDrawer.classList.contains('hidden');
-        mobileNavDrawer.classList.toggle('hidden');
-        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      document.querySelectorAll('.mobile-nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileNavDrawer.classList.add('hidden');
-          mobileMenuBtn.setAttribute('aria-expanded', 'false');
         });
       });
 
@@ -1519,183 +864,32 @@
           }
         });
       }, { threshold: 0.1 });
-
       document.querySelectorAll('.reveal-section').forEach(sec => revealObserver.observe(sec));
 
-      const sections = ['home', 'melody-player', 'certificate', 'stars-bouquet', 'journey', 'gift-letter'];
-      const navLinks = document.querySelectorAll('.nav-link');
-
-      window.addEventListener('scroll', () => {
-        const scrollPos = window.scrollY + 180;
-        let currentId = 'home';
-        for (const id of sections) {
-          const el = document.getElementById(id);
-          if (el && el.offsetTop <= scrollPos) currentId = id;
-        }
-        navLinks.forEach(link => {
-          const active = link.dataset.nav === currentId;
-          link.classList.toggle('text-champagne', active);
-          link.classList.toggle('bg-royal/30', active);
-          link.classList.toggle('border', active);
-          link.classList.toggle('border-champagne/30', active);
-          link.classList.toggle('text-softpink/80', !active);
-        });
-      }, { passive: true });
-
-      /* 7. الشبكة التفاعلية */
-      const netCanvas = document.getElementById('networkCanvas');
-      const nCtx = netCanvas.getContext('2d');
-      let netNodes = [];
-      let netPointer = { x: -999, y: -999 };
-      let networkInitialized = false;
-
-      function initNetworkCanvas() {
-        if (!netCanvas) return;
-        const rect = netCanvas.parentElement.getBoundingClientRect();
-        netCanvas.width = Math.max(300, rect.width);
-        netCanvas.height = Math.max(220, rect.height);
-
-        const count = Math.min(28, Math.floor(netCanvas.width / 24));
-        netNodes = Array.from({ length: count }, () => ({
-          x: Math.random() * netCanvas.width,
-          y: Math.random() * netCanvas.height,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: (Math.random() - 0.5) * 0.9,
-          r: Math.random() * 2.5 + 2,
-        }));
-
-        if (!networkInitialized) {
-          networkInitialized = true;
-          renderNetworkLoop();
-        }
-      }
-
-      window.addEventListener('resize', () => { if (networkInitialized) initNetworkCanvas(); });
-
-      netCanvas.addEventListener('mousemove', e => {
-        const rect = netCanvas.getBoundingClientRect();
-        netPointer.x = e.clientX - rect.left;
-        netPointer.y = e.clientY - rect.top;
-      });
-      netCanvas.addEventListener('mouseleave', () => { netPointer.x = -999; netPointer.y = -999; });
-      netCanvas.addEventListener('click', e => {
-        const rect = netCanvas.getBoundingClientRect();
-        const cx = e.clientX - rect.left;
-        const cy = e.clientY - rect.top;
-        netNodes.forEach(node => {
-          const dx = node.x - cx;
-          const dy = node.y - cy;
-          const dist = Math.hypot(dx, dy) || 1;
-          if (dist < 140) {
-            node.vx += (dx / dist) * 2.2;
-            node.vy += (dy / dist) * 2.2;
-          }
-        });
-      });
-
-      function renderNetworkLoop() {
-        nCtx.clearRect(0, 0, netCanvas.width, netCanvas.height);
-
-        for (let i = 0; i < netNodes.length; i++) {
-          const a = netNodes[i];
-          a.x += a.vx;
-          a.y += a.vy;
-          a.vx *= 0.992;
-          a.vy *= 0.992;
-          if (Math.abs(a.vx) < 0.25) a.vx += (Math.random() - 0.5) * 0.12;
-          if (Math.abs(a.vy) < 0.25) a.vy += (Math.random() - 0.5) * 0.12;
-
-          if (a.x < 8 || a.x > netCanvas.width - 8) a.vx *= -1;
-          if (a.y < 8 || a.y > netCanvas.height - 8) a.vy *= -1;
-
-          for (let j = i + 1; j < netNodes.length; j++) {
-            const b = netNodes[j];
-            const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (dist < 115) {
-              nCtx.beginPath();
-              nCtx.moveTo(a.x, a.y);
-              nCtx.lineTo(b.x, b.y);
-              nCtx.strokeStyle = `rgba(201, 122, 141, ${(1 - dist / 115) * 0.45})`;
-              nCtx.lineWidth = 1;
-              nCtx.stroke();
-            }
-          }
-
-          const pDist = Math.hypot(a.x - netPointer.x, a.y - netPointer.y);
-          if (pDist < 130) {
-            nCtx.beginPath();
-            nCtx.moveTo(a.x, a.y);
-            nCtx.lineTo(netPointer.x, netPointer.y);
-            nCtx.strokeStyle = `rgba(232, 194, 143, ${(1 - pDist / 130) * 0.8})`;
-            nCtx.lineWidth = 1.3;
-            nCtx.stroke();
-          }
-
-          nCtx.beginPath();
-          nCtx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-          nCtx.fillStyle = pDist < 130 ? '#E8C28F' : '#C97A8D';
-          nCtx.fill();
-        }
-        requestAnimationFrame(renderNetworkLoop);
-      }
-
-      /* 8. الهدية والرسالة والاحتفال */
       const giftBoxWrapper = document.getElementById('giftBoxWrapper');
-      const openGiftBtn = document.getElementById('openGiftBtn');
-      const giftPromptText = document.getElementById('giftPromptText');
-      let giftOpened = false;
-
-      openGiftBtn.addEventListener('click', () => {
-        if (giftOpened) return;
-        giftOpened = true;
+      document.getElementById('openGiftBtn').addEventListener('click', () => {
         giftBoxWrapper.classList.add('gift-opened');
-        giftPromptText.textContent = '🎉 تم فتح هديتكِ الذهبية بنجاح!';
-        giftPromptText.classList.remove('animate-pulse');
-
-        const rect = openGiftBtn.getBoundingClientRect();
-        spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 85);
+        document.getElementById('giftPromptText').textContent = '🎉 تم فتح هديتكِ الذهبية!';
       });
 
       const envelopeContainer = document.getElementById('envelopeContainer');
-      const decryptLetterBtn = document.getElementById('decryptLetterBtn');
-      const decryptLetterTextBtn = document.getElementById('decryptLetterTextBtn');
       const decryptBtnLabel = document.getElementById('decryptBtnLabel');
-      let letterDecrypted = false;
-
-      function toggleSecretLetter() {
-        letterDecrypted = !letterDecrypted;
-        envelopeContainer.classList.toggle('envelope-opened', letterDecrypted);
-        decryptBtnLabel.textContent = letterDecrypted ? 'إعادة ختم المظروف' : 'فك التشفير وقراءة الرسالة';
-        if (letterDecrypted) {
-          const rect = envelopeContainer.getBoundingClientRect();
-          spawnCelebrationBurst(rect.left + rect.width / 2, rect.top + 120, 65);
-        }
-      }
-
-      decryptLetterBtn.addEventListener('click', toggleSecretLetter);
-      decryptLetterTextBtn.addEventListener('click', toggleSecretLetter);
-
-      document.getElementById('headerSparkleBtn').addEventListener('click', () => {
-        spawnCelebrationBurst(window.innerWidth * 0.5, 120, 75);
+      let letterOpen = false;
+      document.getElementById('decryptLetterTextBtn').addEventListener('click', () => {
+        letterOpen = !letterOpen;
+        envelopeContainer.classList.toggle('envelope-opened', letterOpen);
+        decryptBtnLabel.textContent = letterOpen ? 'إعادة ختم المظروف' : 'فك التشفير وقراءة الرسالة';
       });
 
-      document.getElementById('celebrateCertBtn').addEventListener('click', e => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        spawnCelebrationBurst(rect.left + rect.width / 2, rect.top, 85);
-        showToast('ألف مبروك التخرج يا فاطمة 🎓✨');
-      });
+      document.getElementById('headerSparkleBtn').addEventListener('click', () => spawnCelebrationBurst(window.innerWidth / 2, 120, 70));
+      document.getElementById('celebrateCertBtn').addEventListener('click', () => showToast('ألف مبروك التخرج يا فاطمة 🎓✨'));
+      document.getElementById('grandFireworksBtn').addEventListener('click', () => spawnCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 100));
 
-      document.getElementById('grandFireworksBtn').addEventListener('click', () => {
-        spawnCelebrationBurst(window.innerWidth * 0.3, window.innerHeight * 0.4, 80);
-        setTimeout(() => spawnCelebrationBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 80), 220);
-        setTimeout(() => spawnCelebrationBurst(window.innerWidth * 0.5, window.innerHeight * 0.25, 100), 440);
-        showToast('اليوم تخرجتِ، وغداً تصنعين مستقبلكِ ✨ 𝓜𝓪𝓻𝔂 ✨');
-      });
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileNavDrawer = document.getElementById('mobileNavDrawer');
+      mobileMenuBtn.addEventListener('click', () => mobileNavDrawer.classList.toggle('hidden'));
 
-      window.addEventListener('DOMContentLoaded', () => {
-        animateParticles();
-        playYaHalaSong(true);
-      });
+      window.addEventListener('DOMContentLoaded', animateParticles);
     })();
   </script>
 </body>
